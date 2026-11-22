@@ -23,7 +23,8 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(HttpMethod.POST, "/api/tenants/signup").hasRole("UNREGISTERED")
+                        .requestMatchers(HttpMethod.POST, "/api/tenants/signup").authenticated()
+                        .requestMatchers(HttpMethod.POST, "/api/gyms/*/members/signup").authenticated()
                         .anyRequest().hasAnyRole("SUPER_ADMIN", "ADMIN", "MANAGER", "TRAINER", "MEMBER"))
                 .exceptionHandling(e -> e
                         .authenticationEntryPoint(errorHandler)

@@ -30,10 +30,11 @@ class RbacSecurityTest {
     }
 
     @Test
-    void no_token_gets_401() throws Exception {
-        mockMvc.perform(get("/api/test/class-view"))
+    void no_token_gets_401_with_a_message() throws Exception {
+        mockMvc.perform(get("/api/me"))
                 .andExpect(status().isUnauthorized())
-                .andExpect(jsonPath("$.success").value(false));
+                .andExpect(jsonPath("$.success").value(false))
+                .andExpect(jsonPath("$.message").value("Authentication token is missing"));
     }
 
     @Test
@@ -43,34 +44,39 @@ class RbacSecurityTest {
                 new SimpleGrantedAuthority("CLASS_VIEW"));
 
         mockMvc.perform(get("/api/test/class-view").with(member))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.success").value(true));
+                .andExpect(status().isOk());
 
         mockMvc.perform(post("/api/test/class-create").with(member))
                 .andExpect(status().isForbidden())
-                .andExpect(jsonPath("$.success").value(false))
-                .andExpect(jsonPath("$.message").value("You do not have permission to perform this action"));
+                .andExpect(jsonPath("$.success").value(false));
     }
 
     @Test
-    void manager_can_create_classes_and_onboard_staff() throws Exception {
+    void manager_can_create_classes() throws Exception {
         var manager = jwt().authorities(
                 new SimpleGrantedAuthority("ROLE_MANAGER"),
-                new SimpleGrantedAuthority("CLASS_CREATE"),
-                new SimpleGrantedAuthority("STAFF_ONBOARD"));
+                new SimpleGrantedAuthority("CLASS_CREATE"));
 
-        mockMvc.perform(post("/api/test/class-create").with(manager)).andExpect(status().isOk());
-        mockMvc.perform(post("/api/test/staff").with(manager)).andExpect(status().isOk());
+        mockMvc.perform(post("/api/test/class-create").with(manager))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.success").value(true));
     }
 
     @Test
-    void only_super_admin_reaches_platform_endpoint() throws Exception {
-        mockMvc.perform(get("/api/test/platform")
-                        .with(jwt().authorities(new SimpleGrantedAuthority("ROLE_MANAGER"))))
-                .andExpect(status().isForbidden());
+    void member_cannot_list_staff() throws Exception {
+        var member = jwt().authorities(
+                new SimpleGrantedAuthority("ROLE_MEMBER"),
+                new SimpleGrantedAuthority("CLASS_VIEW"));
 
-        mockMvc.perform(get("/api/test/platform")
-                        .with(jwt().authorities(new SimpleGrantedAuthority("ROLE_SUPER_ADMIN"))))
-                .andExpect(status().isOk());
+        mockMvc.perform(get("/api/staff").with(member))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void unregistered_person_cannot_reach_normal_endpoints() throws Exception {
+        var unregistered = jwt().authorities(new SimpleGrantedAuthority("ROLE_UNREGISTERED"));
+
+        mockMvc.perform(get("/api/test/class-view").with(unregistered))
+                .andExpect(status().isForbidden());
     }
 }

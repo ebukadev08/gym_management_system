@@ -1,6 +1,8 @@
 package com.example.gymsaas.tenant.entity;
 
 import com.example.gymsaas.common.entity.BaseEntity;
+import com.example.gymsaas.tenant.enums.TenantStatus;
+
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;

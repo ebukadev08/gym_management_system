@@ -122,8 +122,8 @@ Never edit a migration that has already run. Add a new one instead.
 - [x] Database migrations and seed data
 - [x] JPA entities and repositories
 - [x] Tenant context and Thunder ID authentication
-- [ ] RBAC
-- [ ] Onboarding (tenant, staff, members)
+- [x] RBAC
+- [x] Onboarding (tenant, staff, members)
 - [ ] Classes, trainers, registration
 - [ ] Equipment
 - [ ] Plans, subscriptions, payments

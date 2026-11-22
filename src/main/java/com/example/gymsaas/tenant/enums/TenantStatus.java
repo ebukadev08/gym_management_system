@@ -1,4 +1,4 @@
-package com.example.gymsaas.tenant.entity;
+package com.example.gymsaas.tenant.enums;
 
 public enum TenantStatus {
     ACTIVE,
