@@ -124,8 +124,8 @@ Never edit a migration that has already run. Add a new one instead.
 - [x] Tenant context and Thunder ID authentication
 - [x] RBAC
 - [x] Onboarding (tenant, staff, members)
-- [ ] Classes, trainers, registration
-- [ ] Equipment
+- [x] Classes, trainers, registration
+- [x] Equipment
 - [ ] Plans, subscriptions, payments
 - [ ] i18n and caching
 - [ ] API documentation (Swagger/OpenAPI)

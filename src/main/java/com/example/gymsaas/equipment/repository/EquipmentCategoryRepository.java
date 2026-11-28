@@ -15,4 +15,5 @@ import java.util.UUID;
 public interface EquipmentCategoryRepository extends JpaRepository<EquipmentCategory, UUID> {
 
     List<EquipmentCategory> findByTenantId(UUID tenantId);
+    boolean existsByNameIgnoreCase(String name);
 }
