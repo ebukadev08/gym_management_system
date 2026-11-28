@@ -19,4 +19,6 @@ public interface ClassRegistrationRepository extends JpaRepository<ClassRegistra
     boolean existsByMemberIdAndClassSessionId(UUID memberId, UUID classSessionId);
     long countByClassSessionIdAndStatus(UUID classSessionId, RegistrationStatus status);
     List<ClassRegistration> findByMemberId(UUID memberId);
+    Optional<ClassRegistration> findByMemberIdAndClassSessionId(UUID memberId, UUID classSessionId);
+    List<ClassRegistration> findByClassSessionIdAndStatus(UUID classSessionId, RegistrationStatus status);
 }
