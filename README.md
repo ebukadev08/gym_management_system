@@ -126,7 +126,7 @@ Never edit a migration that has already run. Add a new one instead.
 - [x] Onboarding (tenant, staff, members)
 - [x] Classes, trainers, registration
 - [x] Equipment
-- [ ] Plans, subscriptions, payments
+- [x] Plans, subscriptions, payments
 - [ ] i18n and caching
 - [ ] API documentation (Swagger/OpenAPI)
 

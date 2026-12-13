@@ -55,15 +55,7 @@ public class SubscriptionController {
     public ApiRes<List<SubscriptionResponse>> listAll() {
         return ApiRes.success("Subscriptions", subscriptionService.listAll());
     }
-
-    // TEMPORARY: lets you test PENDING to ACTIVE before payments exist.
-    // Delete this endpoint when the payment service calls activate() itself.
-    @PutMapping("/api/subscriptions/{id}/activate")
-    @PreAuthorize("hasAuthority('PLAN_MANAGE')")
-    public ApiRes<SubscriptionResponse> activate(@PathVariable UUID id) {
-        return ApiRes.success("Subscription activated", subscriptionService.activate(id));
-    }
-
+    
     private CurrentUser caller(Authentication authentication) {
         return ((AppAuthenticationToken) authentication).getCurrentUser();
     }
