@@ -1,5 +1,6 @@
 package com.example.gymsaas.member.repository;
 
+import com.example.gymsaas.billing.entity.MembershipPlan;
 import com.example.gymsaas.member.entity.*;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -16,4 +17,6 @@ public interface MemberRepository extends JpaRepository<Member, UUID> {
 
     Optional<Member> findByUserId(UUID userId);
     List<Member> findByTenantId(UUID tenantId);
+    List<MembershipPlan> findByActiveTrue();
+    Optional<MembershipPlan> findByNameIgnoreCase(String name);
 }

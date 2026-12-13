@@ -15,4 +15,6 @@ import java.util.UUID;
 public interface MembershipPlanRepository extends JpaRepository<MembershipPlan, UUID> {
 
     List<MembershipPlan> findByTenantIdAndActiveTrue(UUID tenantId);
+    List<MembershipPlan> findByActiveTrue();
+    Optional<MembershipPlan> findByNameIgnoreCase(String name);
 }
